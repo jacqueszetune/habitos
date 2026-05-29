@@ -1,7 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import path from 'path';
 import { getDb } from './db';
 import habitsRouter from './routes/habits';
 import entriesRouter from './routes/entries';
@@ -37,13 +36,6 @@ app.use('/api/insights', insightsRouter);
 app.use('/api/export', exportRouter);
 app.use('/api/stats', statsRouter);
 
-if (process.env.NODE_ENV !== 'production') {
-  const distPath = path.join(__dirname, '../../frontend/dist');
-  app.use(express.static(distPath));
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(distPath, 'index.html'));
-  });
-}
 
 app.listen(PORT, () => {
   console.log(`✅ Habitos backend rodando na porta ${PORT}`);
