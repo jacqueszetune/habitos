@@ -1,15 +1,26 @@
-FROM node:20-alpine
+FROM node:20-alpine AS builder
 
-# Dependências para compilar better-sqlite3 (módulo nativo)
 RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY backend/package*.json ./
 RUN npm ci
 
-COPY . .
-RUN npm run build
+COPY backend/src ./src
+COPY backend/tsconfig.json ./tsconfig.json
+RUN npx tsc
+
+FROM node:20-alpine
+
+RUN apk add --no-cache python3 make g++
+
+WORKDIR /app
+
+COPY backend/package*.json ./
+RUN npm ci --omit=dev
+
+COPY --from=builder /app/dist ./dist
 
 ENV NODE_ENV=production
 ENV PORT=3001

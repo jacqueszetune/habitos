@@ -2,7 +2,7 @@ app = "habitos-backend"
 primary_region = "gru"
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = "backend/Dockerfile"
 
 [http_service]
   internal_port = 3001
